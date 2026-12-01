@@ -84,17 +84,12 @@ jobs:
       pytest: false
       toxdeps: tox-pypi-filter
       cache-key: docs-${{ github.run_id }}
-<<<<<<<
       libraries: |
         apt:
           - graphviz
       envs: |
         - linux: build_docs
 
-=======
-          - graphviz
-      envs: |
-        - linux: build_docs
   online:
     needs: [core]
     uses: OpenAstronomy/github-actions-workflows/.github/workflows/tox.yml@1285b95e32c783cfa40eb2ffbd6ca4cd023fb884  # v3.2.2
@@ -104,20 +99,6 @@ jobs:
       submodules: false
       toxdeps: tox-pypi-filter
       coverage: codecov-oidc
-      envs: |
-
-
-  build_dists:
-    # Build wheels on PRs only when labelled. Releases will only be published if tagged ^v.*
->>>>>>>
-  online:
-    if: "!startsWith(github.event.ref, 'refs/tags/v')"
-    needs: [docs]
-    uses: OpenAstronomy/github-actions-workflows/.github/workflows/tox.yml@v2  # zizmor: ignore[unpinned-uses]
-    with:
-      submodules: false
-      coverage: codecov
-      toxdeps: tox-pypi-filter
       posargs: -n 1 --dist loadgroup
       envs: |
         - linux: py313-online
