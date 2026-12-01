@@ -91,13 +91,14 @@ jobs:
         - linux: build_docs
 
   online:
-    if: "!startsWith(github.event.ref, 'refs/tags/v')"
-    needs: [docs]
-    uses: OpenAstronomy/github-actions-workflows/.github/workflows/tox.yml@v2  # zizmor: ignore[unpinned-uses]
+    needs: [core]
+    uses: OpenAstronomy/github-actions-workflows/.github/workflows/tox.yml@1285b95e32c783cfa40eb2ffbd6ca4cd023fb884  # v3.2.2
+    permissions:
+      id-token: write
     with:
       submodules: false
-      coverage: codecov
       toxdeps: tox-pypi-filter
+      coverage: codecov-oidc
       posargs: -n 1 --dist loadgroup
       envs: |
         - linux: py313-online
